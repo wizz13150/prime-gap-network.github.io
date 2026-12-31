@@ -12,7 +12,7 @@ PGN = 'https://github.com/wizz13150/prime-gap-network'
 SCOUT = 'https://github.com/wizz13150/prime-gap-scout'
 DISCORD = 'https://discord.gg/qZ2DerDMXQ'
 DATE = '31 October 2026'
-# The current Beta: one release page per system and per edition. Change the version here at each release.
+# The current Beta: one release, with every package. Change the version here at each release.
 PGN_VERSION = '157'
 EDITIONS = [
     ('horizon', 'PGN Horizon', 'The full application', 'Mining, wallet, block explorer, and views of the results, in one window. Take this one if you are not sure.', 'PGN-Horizon'),
@@ -22,7 +22,7 @@ EDITIONS = [
 def package(edition, system):
     name = next(e[4] for e in EDITIONS if e[0] == edition)
     end = 'Windows-x64.zip' if system == 'windows' else 'Linux-x64.tar.gz'
-    return f'{PGN}/releases/download/{edition}-{system}/{name}-{PGN_VERSION}-{end}'
+    return f'{PGN}/releases/download/beta-{PGN_VERSION}/{name}-{PGN_VERSION}-{end}'
 # Set only after an operator-supplied text has a real local HTML reader.
 LITERARY_READER = None
 CONTENT = run_path(str(ROOT / 'tools' / 'learning_content.py'))
